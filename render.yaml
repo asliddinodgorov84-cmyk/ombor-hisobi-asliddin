@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ombor-hisobi
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --port $PORT
+    envVars:
+      - key: OMBOR_DB
+        value: /data/ombor.db
+      - key: SHOP_TZ
+        value: Asia/Dushanbe
+      - key: BOSS_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: ombor-data
+      mountPath: /data
+      sizeGB: 1

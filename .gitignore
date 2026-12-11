@@ -1,0 +1,19 @@
+# Локальные данные (не коммитить в продакшн!)
+data/
+*.db
+*.db-shm
+*.db-wal
+admin_cookies.txt
+boss_cookies.txt
+cookies.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

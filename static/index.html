@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ombor">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Ombor hisobi</title>
+<style>
+:root{
+  --bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;
+  --btn:#000;--btn-t:#fff;--soft:#f0f0f2;
+  --shadow:0 2px 14px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.18);
+}
+html[data-theme=dark]{
+  --bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#8e8e93;--line:#2c2c2e;
+  --btn:#fff;--btn-t:#000;--soft:#2c2c2e;
+  --shadow:0 2px 14px rgba(0,0,0,.6);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;
+  border:0;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;background:var(--soft);color:var(--text);
+  transition:transform .08s ease,opacity .15s ease}
+.btn:active{transform:scale(.97)}
+.btn:hover{opacity:.88}
+.btn.primary{background:var(--btn);color:var(--btn-t)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.btn.block{width:100%}
+.icon{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);cursor:pointer;font-size:18px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* inputs */
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+input,select{display:block;width:100%;height:52px;margin-top:6px;padding:0 16px;border:0;border-radius:14px;
+  background:var(--soft);font-size:17px;font-weight:500;outline:none;appearance:none;-webkit-appearance:none}
+input:focus,select:focus{box-shadow:0 0 0 2px var(--text)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{min-height:20px;margin:0 0 10px;font-size:14px;font-weight:600}
+
+/* login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+.login-tools{position:absolute;top:16px;right:16px;display:flex;gap:8px;align-items:center}
+.login-card{width:100%;max-width:400px;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:36px 28px 28px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--btn);color:var(--btn-t)}
+.login-card .logo{width:64px;height:64px;border-radius:20px;margin-bottom:18px}
+.login-card h1{font-size:30px;margin-bottom:4px}
+.login-card .lead{color:var(--muted);margin:0 0 26px}
+
+/* app */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px}
+.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.who{display:flex;flex-direction:column;line-height:1.15;text-align:right;padding:0 4px}
+.who span{font-weight:600;font-size:14px}.who small{color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 80px}
+.page-title{font-size:32px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat span{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.stat b{font-size:28px;letter-spacing:-.02em}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.tools .search{flex:1 1 220px;margin:0}
+.tools .search input{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:20px}
+.sub{color:var(--muted);font-size:14px;min-height:20px}
+.badge{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;border:1.5px solid var(--text)}
+.badge.low{background:var(--text);color:var(--bg)}
+.badge.out{background:var(--text);color:var(--bg);text-decoration:line-through}
+.stock .num{font-size:42px;font-weight:700;letter-spacing:-.03em}
+.stock .unit{font-size:18px;color:var(--muted);margin-left:8px;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.meta b{font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{text-align:center;color:var(--muted);padding:60px 10px;grid-column:1/-1}
+
+/* modal */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .15s}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border-radius:26px;padding:26px 22px 22px;box-shadow:var(--shadow-lg);animation:up .2s}
+.sheet h2{font-size:24px;margin-bottom:4px}
+.sheet .hint{color:var(--muted);margin:0 0 18px;font-size:15px}
+.row{display:flex;gap:10px;margin-top:6px}
+.row .btn{flex:1}
+.after{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.after span{color:var(--muted);font-weight:600}
+.hist{list-style:none;margin:14px 0 0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .l b{display:block;font-size:15px}
+.hist .l small{display:block;color:var(--muted);font-size:13px}
+.hist .r{text-align:right;white-space:nowrap}
+.hist .r b{font-size:17px}
+.hist .r small{display:block;color:var(--muted);font-size:13px}
+.danger{background:transparent;border:2px solid var(--text);color:var(--text)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--btn);color:var(--btn-t);padding:12px 22px;border-radius:99px;font-weight:600;z-index:80;box-shadow:var(--shadow-lg);animation:up .2s}
+/* tabs, sales, report */
+html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+.tabs{display:flex;width:100%;margin-bottom:20px}
+.tabs button{flex:1;min-height:46px;font-size:14px;padding:0 4px}
+.card.over{box-shadow:inset 4px 0 0 var(--text),var(--shadow)}
+.bell{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.bell .dot{position:absolute;top:-5px;right:-5px;margin:0}
+.nlist{list-style:none;margin:6px 0 0;padding:0}
+.nitem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nitem:last-child{border-bottom:0}
+.nitem .nd{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;border:1.5px solid var(--text)}
+.nitem.unread .nd{background:var(--text)}
+.nitem .nb{flex:1;min-width:0}
+.nitem .nt{display:flex;justify-content:space-between;gap:10px}
+.nitem .nt b{font-size:16px}
+.nitem .nt small{color:var(--muted);font-size:12px;white-space:nowrap;padding-top:3px}
+.nitem p{margin:3px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+.setrow select{width:110px;margin:0;height:44px}
+.icon:disabled{opacity:.35;cursor:default}
+.stat em.dl{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.chart{display:flex;gap:6px;height:120px;margin-top:16px}
+.cy{display:flex;flex-direction:column;justify-content:space-between;width:34px;text-align:right;font-size:10px;line-height:1;color:var(--muted);margin:-5px 0}
+.cp{flex:1;min-width:0;background:linear-gradient(var(--line),var(--line)) top/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
+.cols{display:flex;height:100%}
+.bc{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;outline:none}
+.cbar{width:calc(100% - 2px);max-width:24px;background:var(--text);border-radius:4px 4px 0 0;transition:opacity .12s}
+.cbar.z{display:none}
+.bc:hover .cbar,.bc:focus-visible .cbar{opacity:.6}
+.cx{display:flex;margin:5px 0 0 40px}
+.cx span{flex:1;min-width:0;display:flex;justify-content:center;height:14px;font-size:10px;color:var(--muted);white-space:nowrap}
+details.tbl{margin:6px 0 4px}
+details.tbl summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;color:var(--muted)}
+.tip{position:fixed;z-index:90;pointer-events:none;opacity:0;background:var(--card);color:var(--text);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 12px;font-size:13px;line-height:1.3;white-space:nowrap}
+.tip b{display:block;font-size:15px}
+.tip small{color:var(--muted)}
+/* приложение на весь экран: безопасные зоны (вырез, жесты), без «резинки» при прокрутке */
+#inst{display:contents}
+body{overscroll-behavior-y:none}
+.bar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+.tabs button{white-space:nowrap}
+.tabs .dot{margin-left:4px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+.dot{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:10px;background:var(--text);color:var(--bg);font-size:12px;text-align:center;margin-left:6px}
+.seg.full{display:flex;width:100%;margin-bottom:14px}
+.seg.full button{flex:1;min-height:46px;font-size:15px}
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.addrow{display:flex;gap:10px;align-items:flex-end;margin-bottom:6px}
+.addrow label{flex:1;margin:0}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0}
+.ln span:last-child{color:var(--muted);white-space:nowrap}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;padding-top:12px;border-top:1px solid var(--line)}
+.stat small{color:var(--muted);font-weight:600;font-size:14px}
+.panel{background:var(--card);border-radius:22px;padding:6px 20px 8px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h3{padding:14px 0 0;font-size:18px}
+.muted{color:var(--muted)}
+.hist li.muted{justify-content:center}
+.pend-note{font-size:14px;font-weight:600;margin:0 0 14px}
+@keyframes fade{from{opacity:0}}
+/* ───────── Animatsiyalar / Анимации ───────── */
+:root{--b1:rgba(0,0,0,.065);--b2:rgba(255,255,255,.95);--ease:cubic-bezier(.2,.8,.2,1)}
+html[data-theme=dark]{--b1:rgba(255,255,255,.085);--b2:rgba(255,255,255,.045)}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 38% at 22% 30%,var(--b1),transparent 70%),
+    radial-gradient(34% 34% at 78% 22%,var(--b2),transparent 70%),
+    radial-gradient(42% 42% at 62% 80%,var(--b1),transparent 70%),
+    radial-gradient(30% 30% at 12% 85%,var(--b2),transparent 70%);
+  animation:drift 38s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) rotate(0) scale(1)}
+  50%{transform:translate3d(4%,3%,0) rotate(7deg) scale(1.1)}
+  100%{transform:translate3d(-2%,5%,0) rotate(-5deg) scale(1.03)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+#app.enter main article,#app.enter main .stat,#app.enter main .panel,#app.enter main .empty,#app.enter main .page-title,
+#app.enter main .tools,#app.enter main .seg.full{animation:rise .6s var(--ease) both;animation-delay:calc(var(--d,0)*1ms)}
+#app.enter .cbar{transform-origin:bottom;animation:grow .85s var(--ease) both;animation-delay:calc(240ms + var(--i,0)*28ms)}
+.login-card{animation:rise .7s var(--ease) both}
+.tabs .on{animation:pop .3s var(--ease)}
+.backdrop{animation:fade .25s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{animation:sheetIn .38s cubic-bezier(.2,.9,.25,1.04)}
+.toast{animation:rise .35s var(--ease)}
+.btn,.icon,.seg button{transition:transform .18s var(--ease),background-color .2s ease,opacity .2s ease}
+.btn:active,.icon:active{transform:scale(.95)}
+.bell.ring svg{transform-origin:50% 8%;animation:ring .9s ease-in-out}
+.bell .dot{animation:pulse 2.6s ease-in-out infinite}
+@media(max-width:600px){.sheet{animation:sheetUp .42s cubic-bezier(.2,.9,.25,1)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  body::before{animation:none!important}
+}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:600px){
+  .backdrop{align-items:flex-end;padding:0}
+  .sheet{border-radius:26px 26px 0 0;max-height:94vh;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .page-title{font-size:27px}
+  .who{display:none}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(()=>{
+'use strict';
+
+/* ───────── Tillar / Языки ───────── */
+const T={
+uz:{
+  tooMany:"Жуда кўп уриниш. Бир неча дақиқадан кейин қайта урининг",weakPw:"Парол камида 8 белгидан иборат бўлсин",wrongPw:"Жорий парол нотўғри",
+  pwMismatch:"Пароллар мос келмади",notPending:"Сотув аллақачон кўриб чиқилган",sessionEnd:"Сеанс тугади. Қайта киринг",noAccess:"Рухсат йўқ",
+  serverErr:"Сервер хатоси. Кейинроқ уриниб кўринг",offline:"Серверга уланиб бўлмади. Интернетни текширинг",
+  changePw:"Паролни ўзгартириш",curPw:"Жорий парол",newPw:"Янги парол",newPw2:"Янги паролни такрорланг",adminPw:"Администратор пароли",
+  setAdminPw:"Администратор учун янги парол",pwSaved:"Парол ўзгартирилди",disableNotif:"Ўчириш",pushLabel:"Телефонга пуш",
+  appName:"Омбор ҳисоби",signInTitle:"Кириш",signInLead:"Ҳисобингиз билан тизимга киринг",
+  username:"Логин",password:"Парол",signIn:"Кириш",wrongCreds:"Логин ёки парол нотўғри",
+  roleBoss:"Босс",roleAdmin:"Администратор",logout:"Чиқиш",
+  products:"Товарлар ва омбор",search:"Қидириш…",addProduct:"Товар қўшиш",editProduct:"Товарни таҳрирлаш",
+  all:"Ҳаммаси",lowOnly:"Кам қолган",statTotal:"Товар турлари",statLow:"Кам қолган",
+  name:"Номи",grade:"Нави",unit:"Ўлчов бирлиги",buy:"Харид нархи",sell:"Сотув нархи",stock:"Қолдиқ",
+  minStock:"Минимал қолдиқ",initStock:"Бошланғич қолдиқ",
+  receive:"Кирим",writeoff:"Чиқим",history:"Тарих",edit:"Таҳрирлаш",delete:"Ўчириш",save:"Сақлаш",cancel:"Бекор қилиш",
+  qty:"Миқдор",comment:"Изоҳ",reason:"Сабаб",
+  r_damaged:"Шикастланган",r_expired:"Муддати ўтган",r_own:"Ўз эҳтиёжи учун",r_other:"Бошқа",
+  m_open:"Бошланғич қолдиқ",m_in:"Кирим",m_out:"Чиқим",
+  s_ok:"Етарли",s_low:"Кам қолди",s_out:"Тугаган",
+  u_kg:"кг",u_l:"литр",u_pcs:"дона",u_bag:"қоп",u_pack:"пакет",
+  cur:"сомони",empty:"Ҳозирча товарлар йўқ",nothing:"Ҳеч нарса топилмади",noMoves:"Ҳаракатлар йўқ",
+  nameReq:"Номини киритинг",badNum:"Рақамларни тўғри киритинг",qtyReq:"Миқдорни киритинг",
+  notEnough:"Омборда етарли эмас",afterStock:"Кейинги қолдиқ",nowStock:"Ҳозирги қолдиқ",
+  receiveHint:"Омборга товар кирими",writeoffHint:"Товарни ҳисобдан чиқариш",
+  confirmDelete:"Товар ва унинг бутун тарихи ўчирилади. Давом этасизми?",saved:"Сақланди",
+  saveFail:"Сақлаб бўлмади: браузер хотираси ёпиқ",theme:"Мавзу",by:"Ким",
+  navStock:"Омбор",sales:"Сотувлар",report:"Ҳисобот",newSale:"Янги сотув",product:"Товар",addLine:"Қўшиш",
+  cartEmpty:"Товар қўшинг",total:"Жами",payment:"Тўлов тури",cash:"Нақд",debt:"Насия",customer:"Харидор исми",phone:"Телефон",
+  confirmSale:"Сотувни тасдиқлаш",sendConfirm:"Тасдиқлашга юбориш",confirm:"Тасдиқлаш",reject:"Рад этиш",
+  sp_pending:"Тасдиқ кутилмоқда",sp_confirmed:"Тасдиқланган",sp_rejected:"Рад этилган",pendingOnly:"Кутилмоқда",
+  noSales:"Ҳозирча сотувлар йўқ",customerReq:"Харидор исмини киритинг",
+  noPrice:"Нарх белгиланмаган: Босс нархни киритиши керак",noStockLeft:"Омборда товар йўқ",
+  m_sale:"Сотув",rejectConfirm:"Сотув рад этилади. Давом этасизми?",soldBy:"Сотди",confirmedBy:"Тасдиқлади",
+  saleHintBoss:"Сотув Администратор тасдиқлагандан кейин амалга ошади",saleHintAdmin:"Тасдиқлангач қолдиқ автоматик камаяди",
+  day:"Кун",revenue:"Тушум",salesCount:"Сотувлар сони",cashSum:"Нақд",debtSum:"Насияга",
+  byProduct:"Товарлар бўйича",bySeller:"Сотувчилар бўйича",waitingN:"Тасдиқ кутилмоқда",
+  noSalesDay:"Бу кунда тасдиқланган сотувлар йўқ",pcs:"та",goneProduct:"Товар топилмади",
+  debts:"Қарзлар",dOpen:"Фаол",dOver:"Муддати ўтган",dPaid:"Ёпилган",owed:"Жами қарз",overdueSum:"Муддати ўтган",
+  dueDate:"Қайтариш муддати",dueShort:"Муддат",paid:"Тўланган",repay:"Қарзни қайтариш",repayAmount:"Тўлов суммаси",
+  payFull:"Тўлиқ",overdue:"Муддати ўтган",days:"кун",closed:"Ёпилган",noDebts:"Қарзлар йўқ",
+  amountBad:"Сумма қарз қолдиғидан ошмаслиги керак",debtDate:"Сана",payments:"Тўловлар",noPayments:"Тўловлар йўқ",
+  dueBad:"Муддат ўтган сана бўлиши мумкин эмас",
+  notes:"Билдиришномалар",notesEmpty:"Ҳозирча билдиришномалар йўқ",closeBtn:"Ёпиш",
+  n_sale:"Сотув",n_low:"Қолдиқ кам",n_out:"Товар тугади",n_debt_new:"Янги қарз",n_debt_over:"Қарз муддати ўтди",n_daily:"Кун якуни",
+  needOrder:"буюртма бериш керак",overdueN:"Муддати ўтган қарзлар",
+  dailyAt:"Кун якуни вақти",browserNotif:"Браузер билдиришномалари",enableNotif:"Ёқиш",notifOn:"Ёқилган",
+  notifDenied:"Браузерда тақиқланган",notifNA:"Бу браузерда мавжуд эмас",
+  week:"Ҳафта",month:"Ой",profit:"Фойда",avgCheck:"Ўртача чек",vsPrev:"олдинги даврга нисбатан",
+  topProducts:"Энг кўп сотилган товарлар",byStaff:"Ходимлар бўйича сотувлар",dayChart:"Кунлар бўйича тушум",peak:"Энг яхши кун",tableView:"Жадвал",
+  stockAll:"Барча товарлар қолдиғи",stockValue:"Омбор қиймати (харид нархида)",noCost:"Харид нархисиз позитсиялар (фойдага кирмайди)",
+  noSalesP:"Бу даврда тасдиқланган сотувлар йўқ",prevP:"Олдинги",nextP:"Кейинги",
+  install:"Ўрнатиш",installIos:"Сафариъда «Улашиш» тугмасини босинг, сўнг «Бош экранга қўшиш» ни танланг.",remaining:"Қарз қолдиғи"
+},
+uzl:{
+  tooMany:"Juda ko'p urinish. Bir necha daqiqadan keyin qayta urining",weakPw:"Parol kamida 8 belgidan iborat bo'lsin",wrongPw:"Joriy parol noto'g'ri",
+  pwMismatch:'Parollar mos kelmadi',notPending:'Sotuv allaqachon ko‘rib chiqilgan',sessionEnd:'Seans tugadi. Qayta kiring',noAccess:'Ruxsat yo‘q',
+  serverErr:'Server xatosi. Keyinroq urinib ko‘ring',offline:'Serverga ulanib bo‘lmadi. Internetni tekshiring',
+  changePw:'Parolni o‘zgartirish',curPw:'Joriy parol',newPw:'Yangi parol',newPw2:'Yangi parolni takrorlang',adminPw:'Administrator paroli',
+  setAdminPw:'Administrator uchun yangi parol',pwSaved:'Parol o‘zgartirildi',disableNotif:'O‘chirish',pushLabel:'Telefonga push',
+  appName:'Ombor hisobi',signInTitle:'Kirish',signInLead:'Hisobingiz bilan tizimga kiring',
+  username:'Login',password:'Parol',signIn:'Kirish',wrongCreds:"Login yoki parol noto'g'ri",
+  roleBoss:'Boss',roleAdmin:'Administrator',logout:'Chiqish',
+  products:'Tovarlar va ombor',search:'Qidirish…',addProduct:"Tovar qo'shish",editProduct:'Tovarni tahrirlash',
+  all:'Hammasi',lowOnly:'Kam qolgan',statTotal:'Tovar turlari',statLow:'Kam qolgan',
+  name:'Nomi',grade:'Navi',unit:"O'lchov birligi",buy:'Xarid narxi',sell:'Sotuv narxi',stock:'Qoldiq',
+  minStock:'Minimal qoldiq',initStock:"Boshlang'ich qoldiq",
+  receive:'Kirim',writeoff:'Chiqim',history:'Tarix',edit:'Tahrirlash',delete:"O'chirish",save:'Saqlash',cancel:'Bekor qilish',
+  qty:'Miqdor',comment:'Izoh',reason:'Sabab',
+  r_damaged:'Shikastlangan',r_expired:"Muddati o'tgan",r_own:"O'z ehtiyoji uchun",r_other:'Boshqa',
+  m_open:"Boshlang'ich qoldiq",m_in:'Kirim',m_out:'Chiqim',
+  s_ok:'Yetarli',s_low:'Kam qoldi',s_out:'Tugagan',
+  u_kg:'kg',u_l:'litr',u_pcs:'dona',u_bag:'qop',u_pack:'paket',
+  cur:'somoni',empty:"Hozircha tovarlar yo'q",nothing:'Hech narsa topilmadi',noMoves:"Harakatlar yo'q",
+  nameReq:'Nomini kiriting',badNum:"Raqamlarni to'g'ri kiriting",qtyReq:'Miqdorni kiriting',
+  notEnough:'Omborda yetarli emas',afterStock:'Keyingi qoldiq',nowStock:'Hozirgi qoldiq',
+  receiveHint:'Omborga tovar kirimi',writeoffHint:'Tovarni hisobdan chiqarish',
+  confirmDelete:"Tovar va uning butun tarixi o'chiriladi. Davom etasizmi?",saved:'Saqlandi',
+  saveFail:"Saqlab bo'lmadi: brauzer xotirasi yopiq",theme:'Mavzu',by:'Kim',
+  navStock:'Ombor',sales:'Sotuvlar',report:'Hisobot',newSale:'Yangi sotuv',product:'Tovar',addLine:"Qo'shish",
+  cartEmpty:"Tovar qo'shing",total:'Jami',payment:"To'lov turi",cash:'Naqd',debt:'Nasiya',customer:'Xaridor ismi',phone:'Telefon',
+  confirmSale:'Sotuvni tasdiqlash',sendConfirm:'Tasdiqlashga yuborish',confirm:'Tasdiqlash',reject:'Rad etish',
+  sp_pending:'Tasdiq kutilmoqda',sp_confirmed:'Tasdiqlangan',sp_rejected:'Rad etilgan',pendingOnly:'Kutilmoqda',
+  noSales:"Hozircha sotuvlar yo'q",customerReq:'Xaridor ismini kiriting',
+  noPrice:"Narx belgilanmagan: Boss narxni kiritishi kerak",noStockLeft:"Omborda tovar yo'q",
+  m_sale:'Sotuv',rejectConfirm:"Sotuv rad etiladi. Davom etasizmi?",soldBy:'Sotdi',confirmedBy:'Tasdiqladi',
+  saleHintBoss:'Sotuv Administrator tasdiqlagandan keyin amalga oshadi',saleHintAdmin:'Tasdiqlangach qoldiq avtomatik kamayadi',
+  day:'Kun',revenue:'Tushum',salesCount:'Sotuvlar soni',cashSum:'Naqd',debtSum:'Nasiyaga',
+  byProduct:"Tovarlar bo'yicha",bySeller:"Sotuvchilar bo'yicha",waitingN:'Tasdiq kutilmoqda',
+  noSalesDay:"Bu kunda tasdiqlangan sotuvlar yo'q",pcs:'ta',goneProduct:'Tovar topilmadi',
+  debts:'Qarzlar',dOpen:'Faol',dOver:"Muddati o'tgan",dPaid:'Yopilgan',owed:'Jami qarz',overdueSum:"Muddati o'tgan",
+  dueDate:'Qaytarish muddati',dueShort:'Muddat',paid:"To'langan",repay:'Qarzni qaytarish',repayAmount:"To'lov summasi",
+  payFull:"To'liq",overdue:"Muddati o'tgan",days:'kun',closed:'Yopilgan',noDebts:"Qarzlar yo'q",
+  amountBad:"Summa qarz qoldig'idan oshmasligi kerak",debtDate:'Sana',payments:"To'lovlar",noPayments:"To'lovlar yo'q",
+  dueBad:"Muddat o'tgan sana bo'lishi mumkin emas",
+  notes:'Bildirishnomalar',notesEmpty:"Hozircha bildirishnomalar yo'q",closeBtn:'Yopish',
+  n_sale:'Sotuv',n_low:'Qoldiq kam',n_out:'Tovar tugadi',n_debt_new:'Yangi qarz',n_debt_over:"Qarz muddati o'tdi",n_daily:'Kun yakuni',
+  needOrder:'buyurtma berish kerak',overdueN:"Muddati o'tgan qarzlar",
+  dailyAt:'Kun yakuni vaqti',browserNotif:'Brauzer bildirishnomalari',enableNotif:'Yoqish',notifOn:'Yoqilgan',
+  notifDenied:'Brauzerda taqiqlangan',notifNA:'Bu brauzerda mavjud emas',
+  week:'Hafta',month:'Oy',profit:'Foyda',avgCheck:"O'rtacha chek",vsPrev:'oldingi davrga nisbatan',
+  topProducts:"Eng ko'p sotilgan tovarlar",byStaff:"Xodimlar bo'yicha sotuvlar",dayChart:"Kunlar bo'yicha tushum",peak:'Eng yaxshi kun',tableView:'Jadval',
+  stockAll:"Barcha tovarlar qoldig'i",stockValue:'Ombor qiymati (xarid narxida)',noCost:"Xarid narxisiz pozitsiyalar (foydaga kirmaydi)",
+  noSalesP:"Bu davrda tasdiqlangan sotuvlar yo'q",prevP:'Oldingi',nextP:'Keyingi',
+  install:"O'rnatish",installIos:"Safari'da «Ulashish» tugmasini bosing, so'ng «Bosh ekranga qo'shish» ni tanlang.",remaining:'Qarz qoldig‘i'
+},
+ru:{
+  tooMany:'Слишком много попыток. Повторите через несколько минут',weakPw:'Пароль не короче 8 символов',wrongPw:'Текущий пароль неверный',
+  pwMismatch:'Пароли не совпадают',notPending:'Продажа уже обработана',sessionEnd:'Сеанс закончился. Войдите снова',noAccess:'Нет доступа',
+  serverErr:'Ошибка сервера. Попробуйте позже',offline:'Нет связи с сервером. Проверьте интернет',
+  changePw:'Сменить пароль',curPw:'Текущий пароль',newPw:'Новый пароль',newPw2:'Повторите новый пароль',adminPw:'Пароль Администратора',
+  setAdminPw:'Новый пароль для Администратора',pwSaved:'Пароль изменён',disableNotif:'Выключить',pushLabel:'Push на телефон',
+  appName:'Учёт склада',signInTitle:'Вход',signInLead:'Войдите в систему под своей учётной записью',
+  username:'Логин',password:'Пароль',signIn:'Войти',wrongCreds:'Неверный логин или пароль',
+  roleBoss:'Босс',roleAdmin:'Администратор',logout:'Выйти',
+  products:'Товары и склад',search:'Поиск…',addProduct:'Добавить товар',editProduct:'Редактировать товар',
+  all:'Все',lowOnly:'Мало на складе',statTotal:'Видов товара',statLow:'Мало на складе',
+  name:'Название',grade:'Сорт',unit:'Единица измерения',buy:'Закупочная цена',sell:'Цена продажи',stock:'Остаток',
+  minStock:'Минимальный остаток',initStock:'Начальный остаток',
+  receive:'Приход',writeoff:'Списание',history:'История',edit:'Изменить',delete:'Удалить',save:'Сохранить',cancel:'Отмена',
+  qty:'Количество',comment:'Комментарий',reason:'Причина',
+  r_damaged:'Повреждено',r_expired:'Истёк срок',r_own:'Для собственных нужд',r_other:'Другое',
+  m_open:'Начальный остаток',m_in:'Приход',m_out:'Списание',
+  s_ok:'В наличии',s_low:'Мало',s_out:'Нет в наличии',
+  u_kg:'кг',u_l:'л',u_pcs:'шт',u_bag:'мешок',u_pack:'пачка',
+  cur:'сомони',empty:'Товаров пока нет',nothing:'Ничего не найдено',noMoves:'Движений нет',
+  nameReq:'Введите название',badNum:'Введите числа правильно',qtyReq:'Введите количество',
+  notEnough:'На складе недостаточно',afterStock:'Остаток после',nowStock:'Сейчас на складе',
+  receiveHint:'Поступление товара на склад',writeoffHint:'Списание товара со склада',
+  confirmDelete:'Товар и вся его история будут удалены. Продолжить?',saved:'Сохранено',
+  saveFail:'Не удалось сохранить: память браузера недоступна',theme:'Тема',by:'Кто',
+  navStock:'Склад',sales:'Продажи',report:'Отчёт',newSale:'Новая продажа',product:'Товар',addLine:'Добавить',
+  cartEmpty:'Добавьте товар',total:'Итого',payment:'Оплата',cash:'Наличными',debt:'В долг (насия)',customer:'Имя покупателя',phone:'Телефон',
+  confirmSale:'Подтвердить продажу',sendConfirm:'Отправить на подтверждение',confirm:'Подтвердить',reject:'Отклонить',
+  sp_pending:'Ждёт подтверждения',sp_confirmed:'Подтверждена',sp_rejected:'Отклонена',pendingOnly:'Ждут',
+  noSales:'Продаж пока нет',customerReq:'Введите имя покупателя',
+  noPrice:'Цена не задана: Босс должен указать цену',noStockLeft:'Нет товара на складе',
+  m_sale:'Продажа',rejectConfirm:'Продажа будет отклонена. Продолжить?',soldBy:'Продал',confirmedBy:'Подтвердил',
+  saleHintBoss:'Продажа вступит в силу после подтверждения Администратором',saleHintAdmin:'После подтверждения остаток уменьшится автоматически',
+  day:'День',revenue:'Выручка',salesCount:'Количество продаж',cashSum:'Наличные',debtSum:'В долг',
+  byProduct:'По товарам',bySeller:'По продавцам',waitingN:'Ждут подтверждения',
+  noSalesDay:'За этот день подтверждённых продаж нет',pcs:'шт.',goneProduct:'Товар не найден',
+  debts:'Долги',dOpen:'Активные',dOver:'Просроченные',dPaid:'Погашенные',owed:'Общий долг',overdueSum:'Просрочено',
+  dueDate:'Срок возврата',dueShort:'Срок',paid:'Погашено',repay:'Погашение',repayAmount:'Сумма погашения',
+  payFull:'Полностью',overdue:'Просрочен',days:'дн.',closed:'Погашен',noDebts:'Долгов нет',
+  amountBad:'Сумма больше остатка долга',debtDate:'Дата',payments:'Платежи',noPayments:'Платежей нет',
+  dueBad:'Срок не может быть в прошлом',
+  notes:'Уведомления',notesEmpty:'Уведомлений пока нет',closeBtn:'Закрыть',
+  n_sale:'Продажа',n_low:'Мало на складе',n_out:'Товар закончился',n_debt_new:'Новый долг',n_debt_over:'Долг просрочен',n_daily:'Итог дня',
+  needOrder:'нужно заказать',overdueN:'Просроченных долгов',
+  dailyAt:'Время итога дня',browserNotif:'Уведомления браузера',enableNotif:'Включить',notifOn:'Включены',
+  notifDenied:'Запрещены в браузере',notifNA:'Недоступны в этом браузере',
+  week:'Неделя',month:'Месяц',profit:'Прибыль',avgCheck:'Средний чек',vsPrev:'к прошлому периоду',
+  topProducts:'Самые ходовые товары',byStaff:'Продажи по сотрудникам',dayChart:'Выручка по дням',peak:'Лучший день',tableView:'Таблица',
+  stockAll:'Остатки по всем товарам',stockValue:'Стоимость склада (по закупке)',noCost:'Позиции без закупочной цены (не входят в прибыль)',
+  noSalesP:'За этот период подтверждённых продаж нет',prevP:'Назад',nextP:'Вперёд',
+  install:'Установить',installIos:'В Safari нажмите «Поделиться», затем «На экран “Домой”».',remaining:'Остаток долга'
+}};
+const UNITS=['kg','l','pcs','bag','pack'];
+const REASONS=['damaged','expired','own','other'];
+
+/* ───────── Holat ───────── */
+const LK='store.lang',TK='store.theme';
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+};
+let lang=['uz','uzl','ru'].includes(store.get(LK))?store.get(LK):'uz';
+const loc=()=>lang==='ru'?'ru':'uz';
+let me=null,db=null,q='',filter='all',loginDraft={u:'',err:''};
+let view='stock',sfilter='all',cart=[],payMode='cash',repDay=todayStr(),repPeriod='day',dfilter='open',dq='';
+const t=k=>T[lang][k]??k;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const r3=x=>Math.round(x*1000)/1000;
+const num=v=>{const n=parseFloat(String(v??'').trim().replace(',','.'));return Number.isFinite(n)?n:NaN};
+const fmt=(n,d=2)=>{
+  n=Number(n)||0;let s=n.toFixed(d);
+  if(s.includes('.'))s=s.replace(/\.?0+$/,'');
+  const [i,f]=s.split('.');
+  return i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+(f?','+f:'');
+};
+const dt=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');
+  return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const unitL=u=>t('u_'+u);
+const isBoss=()=>me&&me.role==='boss';
+function dayStr(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function todayStr(){return dayStr(Date.now())}
+function r2(x){return Math.round(x*100)/100}
+
+let saveWarned=false;
+let rev=0,pollTimer=null,polling=false,busy=false,pendingRender=false,pushOn=false;
+const ERRK={too_many:'tooMany',wrong_creds:'wrongCreds',name_required:'nameReq',bad_number:'badNum',qty_bad:'qtyReq',
+  product_gone:'goneProduct',no_price:'noPrice',customer_required:'customerReq',due_past:'dueBad',amount_bad:'amountBad',
+  cart_empty:'cartEmpty',weak_password:'weakPw',wrong_password:'wrongPw',not_pending:'notPending',unauthorized:'sessionEnd',
+  forbidden:'noAccess',network:'offline'};
+async function api(method,path,body){
+  let r;
+  try{r=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json'},
+    body:method==='GET'?undefined:JSON.stringify(body||{}),credentials:'same-origin'})}
+  catch(e){throw {code:'network'}}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){
+    if(r.status===401&&me&&path!=='/password')sessionLost();
+    throw Object.assign({code:j.error||'server_error'},j);
+  }
+  return j;
+}
+function errText(e){
+  if(e.code==='not_enough')return t('notEnough')+': '+(e.name||'')+(e.unit?' ('+fmt(e.stock,3)+' '+unitL(e.unit)+')':'');
+  return t(ERRK[e.code]||'serverErr');
+}
+function showErr(e){const m=errText(e),el=$('#err');if(el)el.textContent=m;else toast(m)}
+async function refresh(force){
+  const s=await api('GET','/state'+(force||!db?'':'?rev='+rev));
+  if(s.unchanged)return false;
+  const known=new Set(db?db.notes.map(n=>n.id):[]),had=!!db;
+  rev=s.rev;me=s.me;
+  db={products:s.products,moves:s.moves,sales:s.sales,payments:s.payments,notes:s.notes,settings:s.settings};
+  if(had&&!pushOn)db.notes.filter(n=>!n.read&&!known.has(n.id)).forEach(sysNotify);
+  return true;
+}
+async function mut(fn){
+  if(busy)return false;busy=true;
+  try{await fn();await refresh(true);return true}
+  catch(e){showErr(e);if(e.code!=='network'&&me)refresh(true).catch(()=>{});return false}
+  finally{busy=false}
+}
+function sessionLost(){
+  stopPoll();me=null;db=null;rev=0;renderApp();toast(t('sessionEnd'));
+}
+function startPoll(){stopPoll();pollTimer=setInterval(poll,8000)}
+function stopPoll(){if(pollTimer)clearInterval(pollTimer);pollTimer=null}
+function softRender(){
+  if(!$('#view'))return renderApp();
+  const nav=$('nav.tabs');if(nav)nav.outerHTML=navTabs();
+  renderView();updateBell();
+}
+async function poll(){
+  if(!me||polling||busy)return;
+  polling=true;
+  try{
+    const changed=await refresh();
+    if(changed||pendingRender){
+      const a=document.activeElement;
+      if($('#modal')||(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))){pendingRender=true;updateBell()}
+      else{pendingRender=false;softRender()}
+    }
+  }catch(e){}
+  finally{polling=false}
+}
+const statusOf=p=>p.stock<=0?'out':(p.stock<=p.min?'low':'ok');
+
+/* ───────── Mavzu / Тема ───────── */
+function applyTheme(){
+  let th=store.get(TK);
+  if(th!=='dark'&&th!=='light')th=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  document.documentElement.dataset.theme=th;setThemeColor(th);
+}
+function setThemeColor(th){
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=th==='dark'?'#000000':'#f5f5f7';
+}
+function toggleTheme(){
+  const th=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  store.set(TK,th);document.documentElement.dataset.theme=th;setThemeColor(th);
+}
+function setLang(l){
+  const f=$('#login');if(f)loginDraft.u=f.u.value;
+  lang=l;store.set(LK,l);renderApp();pushSyncLang();
+}
+
+/* ───────── Ko'rinish / Отрисовка ───────── */
+const LOGO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+const langSeg=()=>`<div class="seg">${['uz','uzl','ru'].map(l=>`<button type="button" data-act="lang" data-v="${l}" class="${lang===l?'on':''}">${{uz:'ЎЗ',uzl:'UZ',ru:'RU'}[l]}</button>`).join('')}</div>`;
+const themeBtn=()=>`<button type="button" class="icon" data-act="theme" aria-label="${t('theme')}">◐</button>`;
+
+function playEnter(){
+  const app=$('#app');if(!app)return;
+  app.querySelectorAll('main article,main .stat,main .panel,main .empty,main .page-title,main .tools,main .seg.full').forEach((e,i)=>e.style.setProperty('--d',Math.min(i,14)*45));
+  app.querySelectorAll('.cbar').forEach((e,i)=>e.style.setProperty('--i',i));
+  app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
+  clearTimeout(playEnter.t);playEnter.t=setTimeout(()=>app.classList.remove('enter'),1800);
+}
+function renderApp(){
+  document.documentElement.lang=loc();
+  document.title=t('appName');
+  closeModal();
+  if(!me){renderLogin();return}
+  $('#app').innerHTML=`
+  <header class="top"><div class="bar">
+    <div class="brand"><span class="logo">${LOGO}</span><b>${t('appName')}</b></div>
+    <div class="right">
+      <span id="inst">${installBtn()}</span>${isBoss()?bellBtn():''}${langSeg()}${themeBtn()}<button type="button" class="icon" data-act="pw" aria-label="${t('changePw')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button>
+      <div class="who"><span>${esc(me.u)}</span><small>${me.role==='boss'?t('roleBoss'):t('roleAdmin')}</small></div>
+      <button type="button" class="btn sm" data-act="logout">${t('logout')}</button>
+    </div>
+  </div></header>
+  <main>
+    ${navTabs()}
+    <div id="view"></div>
+  </main>`;
+  renderView();
+  playEnter();
+}
+function renderView(){
+  if(view==='report'&&!isBoss())view='stock';
+  if(view==='sales')renderSales();
+  else if(view==='debts')renderDebts();
+  else if(view==='report')renderReport();
+  else renderStock();
+}
+function renderStock(){
+  $('#view').innerHTML=`
+    <h1 class="page-title">${t('products')}</h1>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <label class="search"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" autocomplete="off"></label>
+      <div class="seg" id="flt"></div>
+      <button type="button" class="btn primary" data-act="add">+ ${t('addProduct')}</button>
+    </div>
+    <section class="grid" id="list"></section>`;
+  renderList();
+}
+
+function renderLogin(){
+  $('#app').innerHTML=`
+  <div class="login-wrap">
+    <div class="login-tools"><span id="inst">${installBtn()}</span>${langSeg()}${themeBtn()}</div>
+    <form class="login-card" id="login" autocomplete="on" novalidate>
+      <span class="logo">${LOGO}</span>
+      <h1>${t('signInTitle')}</h1>
+      <p class="lead">${t('signInLead')}</p>
+      <label>${t('username')}<input name="u" autocomplete="username" autocapitalize="none" value="${esc(loginDraft.u)}"></label>
+      <label>${t('password')}<input name="p" type="password" autocomplete="current-password"></label>
+      <p class="err" id="lerr">${loginDraft.err?t(loginDraft.err):''}</p>
+      <button class="btn primary block">${t('signIn')}</button>
+    </form>
+  </div>`;
+}
+
+function renderList(){
+  const list=$('#list');if(!list)return;
+  const low=db.products.filter(p=>statusOf(p)!=='ok').length;
+  $('#stats').innerHTML=`
+    <div class="stat"><span>${t('statTotal')}</span><b>${db.products.length}</b></div>
+    <div class="stat"><span>${t('statLow')}</span><b>${low}</b></div>`;
+  $('#flt').innerHTML=['all','low'].map(f=>`<button type="button" data-act="filter" data-v="${f}" class="${filter===f?'on':''}">${f==='all'?t('all'):t('lowOnly')}</button>`).join('');
+  const needle=q.trim().toLowerCase();
+  const items=db.products
+    .filter(p=>!needle||(p.name+' '+p.grade).toLowerCase().includes(needle))
+    .filter(p=>filter==='all'||statusOf(p)!=='ok')
+    .sort((a,b)=>a.name.localeCompare(b.name,loc()));
+  if(!items.length){
+    list.innerHTML=`<div class="empty">${db.products.length?t('nothing'):t('empty')}</div>`;return;
+  }
+  list.innerHTML=items.map(card).join('');
+}
+
+function card(p){
+  const st=statusOf(p),u=unitL(p.unit);
+  const badge=st==='ok'?'':`<span class="badge ${st}">${t('s_'+st)}</span>`;
+  return `<article class="card">
+    <div class="ch"><div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.grade)}</div></div>${badge}</div>
+    <div class="stock"><span class="num">${fmt(p.stock,3)}</span><span class="unit">${u}</span></div>
+    <div class="meta">
+      <div><span>${t('minStock')}</span><b>${fmt(p.min,3)} ${u}</b></div>
+      ${isBoss()?`<div><span>${t('buy')}</span><b>${p.buy>0?fmt(p.buy)+' '+t('cur'):'—'}</b></div>`:''}
+      <div><span>${t('sell')}</span><b>${p.sell>0?fmt(p.sell)+' '+t('cur'):'—'}</b></div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn primary sm" data-act="in" data-id="${p.id}">+ ${t('receive')}</button>
+      <button type="button" class="btn sm" data-act="out" data-id="${p.id}">− ${t('writeoff')}</button>
+      <button type="button" class="btn sm" data-act="hist" data-id="${p.id}">${t('history')}</button>
+      <button type="button" class="btn sm" data-act="edit" data-id="${p.id}">${t('edit')}</button>
+    </div>
+  </article>`;
+}
+
+/* ───────── Modal ───────── */
+function modal(inner){
+  closeModal();
+  const m=document.createElement('div');
+  m.className='backdrop';m.id='modal';
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${inner}</div>`;
+  m.addEventListener('mousedown',e=>{if(e.target===m)closeModal()});
+  document.body.appendChild(m);
+  const f=m.querySelector('input:not([type=hidden])');if(f&&window.innerWidth>600)f.focus();
+  return m;
+}
+function closeModal(){const m=$('#modal');if(m)m.remove()}
+function toast(msg){
+  const o=$('.toast');if(o)o.remove();
+  const d=document.createElement('div');d.className='toast';d.textContent=msg;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),2200);
+}
+const setErr=m=>{const e=$('#err');if(e)e.textContent=m?t(m):''};
+
+function openProductForm(id){
+  const p=id?db.products.find(x=>x.id===id):null,boss=isBoss();
+  modal(`<h2>${p?t('editProduct'):t('addProduct')}</h2><p class="hint"></p>
+  <form id="pf" data-id="${p?p.id:''}" novalidate>
+    <label>${t('name')}<input name="name" value="${esc(p?p.name:'')}"></label>
+    <div class="two">
+      <label>${t('grade')}<input name="grade" value="${esc(p?p.grade:'')}"></label>
+      <label>${t('unit')}<select name="unit">${UNITS.map(u=>`<option value="${u}"${p&&p.unit===u?' selected':''}>${unitL(u)}</option>`).join('')}</select></label>
+    </div>
+    ${boss?`<div class="two">
+      <label>${t('buy')}<input name="buy" inputmode="decimal" value="${p?p.buy:''}"></label>
+      <label>${t('sell')}<input name="sell" inputmode="decimal" value="${p?p.sell:''}"></label>
+    </div>`:''}
+    <div class="two">
+      <label>${t('minStock')}<input name="min" inputmode="decimal" value="${p?p.min:''}"></label>
+      ${p?'<div></div>':`<label>${t('initStock')}<input name="stock" inputmode="decimal" value=""></label>`}
+    </div>
+    <p class="err" id="err"></p>
+    <div class="row">
+      ${p&&boss?`<button type="button" class="btn danger" data-act="del" data-id="${p.id}">${t('delete')}</button>`:''}
+      <button type="button" class="btn" data-act="close">${t('cancel')}</button>
+      <button class="btn primary">${t('save')}</button>
+    </div>
+  </form>`);
+}
+
+async function saveProduct(f){
+  const fd=new FormData(f),id=f.dataset.id,boss=isBoss();
+  const name=(fd.get('name')||'').trim();
+  if(!name)return setErr('nameReq');
+  const val=k=>{const raw=fd.get(k);return raw==null||String(raw).trim()===''?0:num(raw)};
+  const min=val('min'),buy=boss?val('buy'):null,sell=boss?val('sell'):null,init=id?0:val('stock');
+  if([min,buy??0,sell??0,init].some(n=>Number.isNaN(n)||n<0))return setErr('badNum');
+  const body={name,grade:(fd.get('grade')||'').trim(),unit:fd.get('unit'),min};
+  if(boss){body.buy=buy;body.sell=sell}
+  if(!id)body.stock=init;
+  if(await mut(()=>id?api('PUT','/products/'+id,body):api('POST','/products',body))){closeModal();renderList();toast(t('saved'))}
+}
+
+function openReceive(id){
+  const p=db.products.find(x=>x.id===id),u=unitL(p.unit);
+  modal(`<h2>${t('receive')}: ${esc(p.name)}</h2><p class="hint">${t('receiveHint')}</p>
+  <form id="rf" data-id="${p.id}" novalidate>
+    <div class="after"><span>${t('nowStock')}</span><b>${fmt(p.stock,3)} ${u}</b></div>
+    <label>${t('qty')} (${u})<input name="qty" inputmode="decimal" autocomplete="off"></label>
+    <div class="after"><span>${t('afterStock')}</span><b id="aft">${fmt(p.stock,3)} ${u}</b></div>
+    <label>${t('comment')}<input name="note" autocomplete="off"></label>
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${t('save')}</button></div>
+  </form>`);
+}
+function openWriteoff(id){
+  const p=db.products.find(x=>x.id===id),u=unitL(p.unit);
+  modal(`<h2>${t('writeoff')}: ${esc(p.name)}</h2><p class="hint">${t('writeoffHint')}</p>
+  <form id="wf" data-id="${p.id}" novalidate>
+    <div class="after"><span>${t('nowStock')}</span><b>${fmt(p.stock,3)} ${u}</b></div>
+    <label>${t('qty')} (${u})<input name="qty" inputmode="decimal" autocomplete="off"></label>
+    <div class="after"><span>${t('afterStock')}</span><b id="aft">${fmt(p.stock,3)} ${u}</b></div>
+    <label>${t('reason')}<select name="reason">${REASONS.map(r=>`<option value="${r}">${t('r_'+r)}</option>`).join('')}</select></label>
+    <label>${t('comment')}<input name="note" autocomplete="off"></label>
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${t('save')}</button></div>
+  </form>`);
+}
+async function saveMove(f,type){
+  const p=db.products.find(x=>x.id===f.dataset.id);
+  const fd=new FormData(f),qty=num(fd.get('qty'));
+  if(!(qty>0))return setErr('qtyReq');
+  if(type==='out'&&qty>p.stock)return setErr('notEnough');
+  const body={qty,note:(fd.get('note')||'').trim()};
+  if(type==='out')body.reason=fd.get('reason');
+  if(await mut(()=>api('POST','/products/'+p.id+(type==='in'?'/receive':'/writeoff'),body))){closeModal();renderList();toast(t('saved'))}
+}
+function previewAfter(f){
+  const p=db.products.find(x=>x.id===f.dataset.id);
+  const qty=num(f.qty.value),sign=f.id==='wf'?-1:1;
+  const v=Number.isNaN(qty)?p.stock:r3(p.stock+sign*qty);
+  $('#aft').textContent=`${fmt(v,3)} ${unitL(p.unit)}`;
+}
+function openHistory(id){
+  const p=db.products.find(x=>x.id===id),u=unitL(p.unit);
+  const mv=db.moves.filter(m=>m.pid===id).sort((a,b)=>b.ts-a.ts||0);
+  modal(`<h2>${esc(p.name)}</h2><p class="hint">${t('history')} · ${t('stock')}: ${fmt(p.stock,3)} ${u}</p>
+  ${mv.length?`<ul class="hist">${mv.map(m=>{
+    const out=m.type==='out'||m.type==='sale';
+    const label=t('m_'+m.type)+(out&&m.reason?` · ${t('r_'+m.reason)}`:'');
+    return `<li><div class="l"><b>${label}</b><small>${dt(m.ts)} · ${esc(m.user)}</small>${m.note?`<small>${esc(m.note)}</small>`:''}</div>
+      <div class="r"><b>${out?'−':'+'}${fmt(m.qty,3)} ${u}</b><small>= ${fmt(m.bal,3)} ${u}</small></div></li>`}).join('')}</ul>`
+    :`<div class="empty">${t('noMoves')}</div>`}
+  <div class="row" style="margin-top:18px"><button type="button" class="btn block" data-act="close">${t('cancel')}</button></div>`);
+}
+function openDelete(id){
+  const p=db.products.find(x=>x.id===id);
+  modal(`<h2>${esc(p.name)}</h2><p class="hint">${t('confirmDelete')}</p>
+  <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button>
+  <button type="button" class="btn primary" data-act="del-ok" data-id="${p.id}">${t('delete')}</button></div>`);
+}
+
+/* ───────── Sotuvlar / Продажи ───────── */
+const setErrText=m=>{const e=$('#err');if(e)e.textContent=m||''};
+const cartTotal=()=>r2(cart.reduce((a,c)=>a+c.qty*c.price,0));
+const itemName=it=>esc(it.name)+(it.grade?' · '+esc(it.grade):'');
+
+function navTabs(){
+  const pend=db.sales.filter(s=>s.status==='pending').length;
+  const overN=debts().filter(d=>d.over).length;
+  const tabs=[['stock','navStock'],['sales','sales'],['debts','debts']];
+  if(isBoss())tabs.push(['report','report']);
+  return `<nav class="seg tabs">${tabs.map(([v,k])=>`<button type="button" data-act="tab" data-v="${v}" class="${view===v?'on':''}">${t(k)}${(v==='sales'?pend:v==='debts'?overN:0)?`<span class="dot">${v==='sales'?pend:overN}</span>`:''}</button>`).join('')}</nav>`;
+}
+
+function stockError(s){
+  for(const it of s.items){
+    const p=db.products.find(x=>x.id===it.pid);
+    if(!p)return t('goneProduct')+': '+it.name;
+    if(p.stock<it.qty)return t('notEnough')+': '+it.name+' ('+fmt(p.stock,3)+' '+unitL(p.unit)+')';
+  }
+  return '';
+}
+function renderSales(){
+  const pend=db.sales.filter(s=>s.status==='pending').length;
+  $('#view').innerHTML=`
+    <h1 class="page-title">${t('sales')}</h1>
+    <div class="tools">
+      <div class="seg">${['all','pending'].map(f=>`<button type="button" data-act="sfilter" data-v="${f}" class="${sfilter===f?'on':''}">${f==='all'?t('all'):t('pendingOnly')+(pend?' · '+pend:'')}</button>`).join('')}</div>
+      <button type="button" class="btn primary" data-act="sale-new">+ ${t('newSale')}</button>
+    </div>
+    <section class="grid" id="slist"></section>`;
+  const items=db.sales.filter(s=>sfilter==='all'||s.status==='pending').sort((a,b)=>b.no-a.no);
+  $('#slist').innerHTML=items.length?items.map(saleCard).join(''):`<div class="empty">${t('noSales')}</div>`;
+}
+
+function saleCard(s){
+  const stCls=s.status==='confirmed'?'':(s.status==='pending'?'low':'out');
+  const lines=s.items.map(it=>`<div class="ln"><span>${itemName(it)}</span><span>${fmt(it.qty,3)} ${unitL(it.unit)} × ${fmt(it.price)}</span></div>`).join('');
+  const admin=me.role==='admin'&&s.status==='pending';
+  return `<article class="card">
+    <div class="ch"><div><h3>#${s.no}</h3><div class="sub">${dt(s.ts)}</div></div>
+      <div class="badges"><span class="badge ${stCls}">${t('sp_'+s.status)}</span><span class="badge">${s.pay==='debt'?t('debt'):t('cash')}</span></div></div>
+    <div>${lines}</div>
+    <div class="tot"><span>${t('total')}</span><span>${fmt(s.total)} ${t('cur')}</span></div>
+    <div class="sub">${t('soldBy')}: ${esc(s.by)}${s.pay==='debt'?` · ${esc(s.customer)}${s.phone?' · '+esc(s.phone):''} · ${t('dueShort')}: ${fmtDay(dueOf(s))}`:''}${s.status==='confirmed'?` · ${t('confirmedBy')}: ${esc(s.confirmedBy)}`:''}</div>
+    ${admin?`<div class="acts"><button type="button" class="btn primary sm" data-act="sale-confirm" data-id="${s.id}">${t('confirm')}</button><button type="button" class="btn sm" data-act="sale-reject" data-id="${s.id}">${t('reject')}</button></div>`:''}
+  </article>`;
+}
+
+function openSaleForm(){
+  cart=[];payMode='cash';
+  const prods=db.products.filter(p=>p.stock>0).sort((a,b)=>a.name.localeCompare(b.name,loc()));
+  const opts=prods.length?prods.map(p=>`<option value="${p.id}">${esc(p.name)}${p.grade?' · '+esc(p.grade):''} — ${fmt(p.stock,3)} ${unitL(p.unit)}</option>`).join(''):'<option value="">—</option>';
+  modal(`<h2>${t('newSale')}</h2><p class="hint">${isBoss()?t('saleHintBoss'):t('saleHintAdmin')}</p>
+  <form id="sf" novalidate>
+    <label>${t('product')}<select name="pid">${opts}</select></label>
+    <div class="addrow">
+      <label>${t('qty')}<input name="qty" inputmode="decimal" autocomplete="off"></label>
+      <button type="button" class="btn" data-act="cart-add">+ ${t('addLine')}</button>
+    </div>
+    <ul class="hist" id="lines"></ul>
+    <div class="after"><span>${t('total')}</span><b id="tot"></b></div>
+    <div class="lbl">${t('payment')}</div>
+    <div class="seg full" id="pay"></div>
+    <div id="cust" hidden>
+      <label>${t('customer')}<input name="cname" autocomplete="off"></label>
+      <label>${t('phone')}<input name="cphone" inputmode="tel" autocomplete="off"></label>
+      <label>${t('dueDate')}<input name="due" type="date" value="${dayStr(Date.now()+DUE_DAYS*864e5)}" min="${todayStr()}"></label>
+    </div>
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button>
+    <button class="btn primary">${isBoss()?t('sendConfirm'):t('confirmSale')}</button></div>
+  </form>`);
+  renderCart();syncPay();
+}
+function renderCart(){
+  const ul=$('#lines');if(!ul)return;
+  ul.innerHTML=cart.length?cart.map((c,i)=>`<li><div class="l"><b>${itemName(c)}</b><small>${fmt(c.qty,3)} ${unitL(c.unit)} × ${fmt(c.price)} = ${fmt(r2(c.qty*c.price))} ${t('cur')}</small></div>
+    <div class="r"><button type="button" class="icon" data-act="cart-del" data-i="${i}" aria-label="×">×</button></div></li>`).join(''):`<li class="muted">${t('cartEmpty')}</li>`;
+  $('#tot').textContent=`${fmt(cartTotal())} ${t('cur')}`;
+}
+function syncPay(){
+  const box=$('#pay');if(!box)return;
+  box.innerHTML=['cash','debt'].map(v=>`<button type="button" data-act="pay" data-v="${v}" class="${payMode===v?'on':''}">${t(v)}</button>`).join('');
+  $('#cust').hidden=payMode!=='debt';
+}
+function cartAdd(){
+  const f=$('#sf');if(!f)return;
+  const p=db.products.find(x=>x.id===f.pid.value),qty=num(f.qty.value);
+  if(!p)return setErr('noStockLeft');
+  if(!(qty>0))return setErr('qtyReq');
+  if(!(p.sell>0))return setErr('noPrice');
+  const line=cart.find(c=>c.pid===p.id),have=line?line.qty:0;
+  if(r3(have+qty)>p.stock)return setErrText(t('notEnough')+': '+p.name+' ('+fmt(p.stock,3)+' '+unitL(p.unit)+')');
+  if(line)line.qty=r3(line.qty+qty);
+  else cart.push({pid:p.id,name:p.name,grade:p.grade,unit:p.unit,qty,price:p.sell,cost:p.buy||0});
+  f.qty.value='';setErr('');renderCart();
+}
+async function saveSale(f){
+  if(!cart.length)return setErr('cartEmpty');
+  const cust=(f.cname.value||'').trim(),phone=(f.cphone.value||'').trim(),debt=payMode==='debt';
+  if(debt&&!cust)return setErr('customerReq');
+  const due=debt?(f.due.value||dayStr(Date.now()+DUE_DAYS*864e5)):'';
+  if(debt&&due<todayStr())return setErr('dueBad');
+  const body={items:cart.map(c=>({pid:c.pid,qty:c.qty})),pay:payMode,customer:debt?cust:'',phone:debt?phone:'',due};
+  if(await mut(()=>api('POST','/sales',body))){cart=[];closeModal();renderApp();toast(t('saved'))}
+}
+function openReject(id){
+  const s=db.sales.find(x=>x.id===id);
+  modal(`<h2>#${s.no}</h2><p class="hint">${t('rejectConfirm')}</p>
+  <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button>
+  <button type="button" class="btn primary" data-act="reject-ok" data-id="${s.id}">${t('reject')}</button></div>`);
+}
+
+/* ───────── Bildirishnomalar / Уведомления Боссу ───────── */
+const NOTE_MAX=200;
+const BELL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const unread=()=>db.notes.filter(n=>!n.read).length;
+const bellCount=()=>{const n=unread();return n>99?'99+':String(n)};
+const bellBtn=()=>`<button type="button" id="bell" class="icon bell" data-act="notes" aria-label="${t('notes')}">${BELL}${unread()?`<span class="dot">${bellCount()}</span>`:''}</button>`;
+let lastBell=0;
+function updateBell(){
+  const b=$('#bell');if(!b||!db||!db.notes)return;
+  if(unread()>lastBell){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
+  lastBell=unread();
+  let d=b.querySelector('.dot');
+  if(!unread()){if(d)d.remove();return}
+  if(!d){d=document.createElement('span');d.className='dot';b.appendChild(d)}
+  d.textContent=bellCount();
+}
+function noteText(n){
+  const d=n.data,cur=t('cur');
+  if(n.type==='sale'){
+    const shown=d.items.slice(0,3).map(i=>`${i.name} ${fmt(i.qty,3)} ${unitL(i.unit)}`).join(', ');
+    const more=d.items.length>3?` +${d.items.length-3}`:'';
+    const pay=d.pay==='debt'?t('debt')+(d.customer?': '+d.customer:''):t('cash');
+    return {title:`${t('n_sale')} #${d.no}`,body:`${shown}${more} · ${fmt(d.total)} ${cur} · ${pay}`};
+  }
+  if(n.type==='low')return {title:t(d.out?'n_out':'n_low'),body:`${d.name}${d.grade?' · '+d.grade:''}: ${fmt(d.qty,3)} ${unitL(d.unit)} — ${t('needOrder')}`};
+  if(n.type==='debt_new')return {title:t('n_debt_new'),body:`${d.customer}${d.phone?' · '+d.phone:''} · ${fmt(d.amount)} ${cur} · ${t('dueShort')}: ${fmtDay(d.due)}`};
+  if(n.type==='debt_over')return {title:t('n_debt_over'),body:`${d.customer} · ${fmt(d.rem)} ${cur} · ${d.days} ${t('days')}`};
+  return {title:`${t('n_daily')} · ${fmtDay(d.day)}`,body:[
+    `${t('revenue')}: ${fmt(d.revenue)} ${cur} (${d.count} ${t('pcs')})`,
+    `${t('cashSum')}: ${fmt(d.cash)} · ${t('debtSum')}: ${fmt(d.debt)}`,
+    `${t('owed')}: ${fmt(d.owed)} ${cur} · ${t('overdueN')}: ${d.overdueN}`,
+    `${t('statLow')}: ${d.lowN}`].join('\n')};
+}
+function sysNotify(n){
+  if(!me||me.role!=='boss')return;
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const x=noteText(n);
+    new Notification(x.title,{body:x.body,tag:n.id});
+  }catch(e){}
+}
+function openNotes(){
+  if(!isBoss())return;
+  const list=db.notes.slice().reverse();
+  const items=list.length?`<ul class="nlist">${list.map(n=>{const x=noteText(n);
+    return `<li class="nitem${n.read?'':' unread'}"><span class="nd"></span><div class="nb"><div class="nt"><b>${esc(x.title)}</b><small>${dt(n.ts)}</small></div><p>${esc(x.body).replace(/\n/g,'<br>')}</p></div></li>`}).join('')}</ul>`
+    :`<div class="empty">${t('notesEmpty')}</div>`;
+  modal(`<h2>${t('notes')}</h2>
+    <div class="setrow"><span>${t('dailyAt')}</span><select id="dh">${[17,18,19,20,21,22,23].map(h=>`<option value="${h}"${db.settings.dailyHour===h?' selected':''}>${h}:00</option>`).join('')}</select></div>
+    <div class="setrow"><span>${t('pushLabel')}</span><span id="pushrow">…</span></div>
+    ${items}
+    <div class="row" style="margin-top:16px"><button type="button" class="btn block" data-act="close">${t('closeBtn')}</button></div>`);
+  fillPush();
+  if(unread()){api('POST','/notes/read').then(()=>{db.notes.forEach(n=>n.read=true);updateBell()}).catch(()=>{})}
+}
+const pushOk=()=>window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+async function pushState(){
+  if(!pushOk())return 'na';
+  if(Notification.permission==='denied')return 'denied';
+  try{const reg=await navigator.serviceWorker.ready;return (await reg.pushManager.getSubscription())?'on':'off'}catch(e){return 'na'}
+}
+function fillPush(){
+  pushState().then(st=>{
+    pushOn=st==='on';
+    const el=$('#pushrow');if(!el)return;
+    el.innerHTML=st==='on'?`<button type="button" class="btn sm" data-act="push-off">${t('disableNotif')}</button>`
+      :st==='off'?`<button type="button" class="btn sm" data-act="push-on">${t('enableNotif')}</button>`
+      :`<span>${st==='denied'?t('notifDenied'):t('notifNA')}</span>`;
+  });
+}
+const b64ToBytes=b=>{b=b.replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);return Uint8Array.from(atob(b),c=>c.charCodeAt(0))};
+async function pushEnable(){
+  try{
+    if(await Notification.requestPermission()!=='granted')return fillPush();
+    const reg=await navigator.serviceWorker.ready,{publicKey}=await api('GET','/push/key');
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(publicKey)});
+    await api('POST','/push/subscribe',{...sub.toJSON(),lang});
+  }catch(e){toast(e&&e.code?errText(e):t('notifNA'))}
+  fillPush();
+}
+async function pushDisable(){
+  try{
+    const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(sub){await api('POST','/push/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}
+  }catch(e){}
+  fillPush();
+}
+function pushSyncLang(){
+  if(!isBoss()||!pushOk())return;
+  navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(sub=>{
+    if(sub)api('POST','/push/subscribe',{...sub.toJSON(),lang}).catch(()=>{});
+  }).catch(()=>{});
+}
+function openPassword(){
+  modal(`<h2>${t('changePw')}</h2>
+  <form id="pwf" novalidate>
+    <label>${t('curPw')}<input name="old" type="password" autocomplete="current-password"></label>
+    <label>${t('newPw')}<input name="n1" type="password" autocomplete="new-password"></label>
+    <label>${t('newPw2')}<input name="n2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${t('save')}</button></div>
+  </form>
+  ${isBoss()?`<div class="lbl" style="margin-top:18px">${t('adminPw')}</div>
+  <form id="apf" novalidate>
+    <label>${t('setAdminPw')}<input name="n1" type="password" autocomplete="new-password"></label>
+    <p class="err" id="err2"></p>
+    <div class="row"><button class="btn primary">${t('save')}</button></div>
+  </form>`:''}`);
+}
+async function savePassword(f){
+  const o=f.old.value,n1=f.n1.value,n2=f.n2.value;
+  if(n1.length<8)return setErr('weakPw');
+  if(n1!==n2)return setErr('pwMismatch');
+  if(await mut(()=>api('POST','/password',{old:o,new:n1}))){closeModal();toast(t('pwSaved'))}
+}
+async function saveAdminPassword(f){
+  const n1=f.n1.value;
+  if(n1.length<8){$('#err2').textContent=t('weakPw');return}
+  if(await mut(()=>api('POST','/users/admin/password',{new:n1}))){closeModal();toast(t('pwSaved'))}
+}
+
+/* ───────── Qarzlar / Долги ───────── */
+const DUE_DAYS=14; // srok po umolchaniyu / standart muddat
+const fmtDay=d=>{const [y,m,x]=d.split('-');return `${x}.${m}.${y}`};
+function dueOf(s){return s.due||dayStr((s.confirmedTs||s.ts)+DUE_DAYS*864e5)}
+function paidOf(s){return r2(db.payments.filter(p=>p.saleId===s.id).reduce((a,p)=>a+p.amount,0))}
+function debtInfo(s){
+  const paid=paidOf(s),rem=r2(s.total-paid),due=dueOf(s),over=rem>0&&due<todayStr();
+  const days=over?Math.round((new Date(todayStr())-new Date(due))/864e5):0;
+  return {s,paid,rem,due,over,days};
+}
+const debts=()=>db.sales.filter(s=>s.pay==='debt'&&s.status==='confirmed').map(debtInfo);
+
+function renderDebts(){
+  $('#view').innerHTML=`
+    <h1 class="page-title">${t('debts')}</h1>
+    <div class="stats" id="dstats"></div>
+    <div class="tools">
+      <label class="search"><input id="dq" type="search" placeholder="${t('search')}" value="${esc(dq)}" autocomplete="off"></label>
+      <div class="seg" id="dflt"></div>
+    </div>
+    <section class="grid" id="dlist"></section>`;
+  renderDebtList();
+}
+function renderDebtList(){
+  const list=$('#dlist');if(!list)return;
+  const all=debts(),open=all.filter(d=>d.rem>0);
+  const sum=a=>r2(a.reduce((x,d)=>x+d.rem,0));
+  $('#dstats').innerHTML=`
+    <div class="stat"><span>${t('owed')}</span><b>${fmt(sum(open))}</b> <small>${t('cur')}</small></div>
+    <div class="stat"><span>${t('overdueSum')}</span><b>${fmt(sum(open.filter(d=>d.over)))}</b> <small>${t('cur')}</small></div>`;
+  $('#dflt').innerHTML=[['open','dOpen'],['over','dOver'],['paid','dPaid']].map(([v,k])=>`<button type="button" data-act="dfilter" data-v="${v}" class="${dfilter===v?'on':''}">${t(k)}</button>`).join('');
+  const needle=dq.trim().toLowerCase();
+  const items=all
+    .filter(d=>!needle||(d.s.customer+' '+d.s.phone).toLowerCase().includes(needle))
+    .filter(d=>dfilter==='paid'?d.rem<=0:dfilter==='over'?d.over:d.rem>0)
+    .sort((a,b)=>(b.over-a.over)||(a.due<b.due?-1:a.due>b.due?1:0));
+  list.innerHTML=items.length?items.map(debtCard).join(''):`<div class="empty">${needle?t('nothing'):t('noDebts')}</div>`;
+}
+function debtCard(d){
+  const s=d.s,u=t('cur');
+  const badge=d.rem<=0?`<span class="badge">${t('closed')}</span>`:(d.over?`<span class="badge low">${t('overdue')} · ${d.days} ${t('days')}</span>`:'');
+  return `<article class="card${d.over?' over':''}">
+    <div class="ch"><div><h3>${esc(s.customer)}</h3><div class="sub">${esc(s.phone)||'&nbsp;'}</div></div>${badge}</div>
+    <div class="stock"><span class="num">${fmt(d.rem)}</span><span class="unit">${u}</span></div>
+    <div class="meta">
+      <div><span>${t('total')}</span><b>${fmt(s.total)} ${u}</b></div>
+      <div><span>${t('paid')}</span><b>${fmt(d.paid)} ${u}</b></div>
+      <div><span>${t('debtDate')}</span><b>${fmtDay(dayStr(s.confirmedTs))}</b></div>
+      <div><span>${t('dueShort')}</span><b>${fmtDay(d.due)}</b></div>
+    </div>
+    <div class="sub">${t('sales')} #${s.no}</div>
+    <button type="button" class="btn${d.rem>0?' primary':''} sm" data-act="repay" data-id="${s.id}">${d.rem>0?t('repay'):t('payments')}</button>
+  </article>`;
+}
+function openRepay(id){
+  const s=db.sales.find(x=>x.id===id);if(!s)return;
+  const d=debtInfo(s),u=t('cur');
+  const pays=db.payments.filter(p=>p.saleId===id).sort((a,b)=>b.ts-a.ts);
+  modal(`<h2>${esc(s.customer)}</h2><p class="hint">${t('sales')} #${s.no} · ${t('total')}: ${fmt(s.total)} ${u}</p>
+  <div class="after"><span>${t('remaining')}</span><b>${fmt(d.rem)} ${u}</b></div>
+  ${d.rem>0?`<form id="df" data-id="${s.id}" novalidate>
+    <div class="addrow">
+      <label>${t('repayAmount')}<input name="amount" inputmode="decimal" autocomplete="off"></label>
+      <button type="button" class="btn" data-act="pay-full" data-id="${s.id}">${t('payFull')}</button>
+    </div>
+    <label>${t('comment')}<input name="note" autocomplete="off"></label>
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${t('save')}</button></div>
+  </form>`:''}
+  <div class="lbl" style="margin-top:14px">${t('payments')}</div>
+  ${pays.length?`<ul class="hist">${pays.map(p=>`<li><div class="l"><b>+${fmt(p.amount)} ${u}</b><small>${dt(p.ts)} · ${esc(p.by)}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></li>`).join('')}</ul>`:`<ul class="hist"><li class="muted">${t('noPayments')}</li></ul>`}
+  ${d.rem>0?'':`<div class="row" style="margin-top:14px"><button type="button" class="btn block" data-act="close">${t('cancel')}</button></div>`}`);
+}
+async function saveRepay(f){
+  const s=db.sales.find(x=>x.id===f.dataset.id),d=debtInfo(s);
+  const fd=new FormData(f),amount=num(fd.get('amount'));
+  if(!(amount>0))return setErr('qtyReq');
+  if(r2(amount)>d.rem)return setErr('amountBad');
+  if(await mut(()=>api('POST','/sales/'+s.id+'/payments',{amount:r2(amount),note:(fd.get('note')||'').trim()}))){closeModal();renderApp();toast(t('saved'))}
+}
+
+/* ───────── Hisobotlar va tahlil / Отчёты и аналитика (Босс): день, неделя, месяц ───────── */
+// Себестоимость позиции: снимок на момент продажи; если его нет (старые продажи или цена
+// была не задана), берём текущую закупочную цену товара; если и её нет — прибыль не считаем.
+function costOf(it){
+  if(it.cost>0)return it.cost;
+  const p=db.products.find(x=>x.id===it.pid);
+  return p&&p.buy>0?p.buy:0;
+}
+const atNoon=s=>new Date(s+'T12:00:00');
+function periodRange(p,anchor){
+  const d=atNoon(anchor);
+  if(p==='day')return {from:anchor,to:anchor};
+  if(p==='week'){ // неделя с понедельника по воскресенье
+    const a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7));
+    const b=new Date(a);b.setDate(a.getDate()+6);
+    return {from:dayStr(a.getTime()),to:dayStr(b.getTime())};
+  }
+  return {from:dayStr(new Date(d.getFullYear(),d.getMonth(),1,12).getTime()),to:dayStr(new Date(d.getFullYear(),d.getMonth()+1,0,12).getTime())};
+}
+function shiftAnchor(p,anchor,dir){
+  const d=atNoon(anchor);
+  if(p==='day')d.setDate(d.getDate()+dir);
+  else if(p==='week')d.setDate(d.getDate()+7*dir);
+  else{d.setDate(1);d.setMonth(d.getMonth()+dir)}
+  return dayStr(d.getTime());
+}
+function dayList(from,to){
+  const out=[],end=atNoon(to);
+  for(const d=atNoon(from);d<=end;d.setDate(d.getDate()+1))out.push(dayStr(d.getTime()));
+  return out;
+}
+function periodStats(from,to){
+  const r={count:0,revenue:0,profit:0,cash:0,debt:0,unknown:0,prods:{},sellers:{},days:{}};
+  if(!from||!to)return r;
+  db.sales.forEach(s=>{
+    if(s.status!=='confirmed')return;
+    const dk=dayStr(s.confirmedTs);
+    if(dk<from||dk>to)return;
+    r.count++;r.revenue+=s.total;r[s.pay==='debt'?'debt':'cash']+=s.total;
+    r.days[dk]=(r.days[dk]||0)+s.total;
+    const sl=r.sellers[s.by]||(r.sellers[s.by]={by:s.by,role:s.byRole,n:0,sum:0,profit:0});
+    sl.n++;sl.sum+=s.total;
+    s.items.forEach(it=>{
+      const c=costOf(it),known=c>0,pr=known?it.qty*(it.price-c):0;
+      if(!known)r.unknown++;
+      r.profit+=pr;sl.profit+=pr;
+      const o=r.prods[it.pid]||(r.prods[it.pid]={name:it.name,grade:it.grade,unit:it.unit,qty:0,sum:0,profit:0,known:0});
+      o.qty+=it.qty;o.sum+=it.qty*it.price;o.profit+=pr;if(known)o.known++;
+    });
+  });
+  ['revenue','profit','cash','debt'].forEach(k=>{r[k]=r2(r[k])});
+  Object.values(r.prods).forEach(o=>{o.qty=r3(o.qty);o.sum=r2(o.sum);o.profit=r2(o.profit)});
+  Object.values(r.sellers).forEach(o=>{o.sum=r2(o.sum);o.profit=r2(o.profit)});
+  return r;
+}
+function niceMax(v){
+  if(!(v>0))return 0;
+  const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;
+  return (m<=1?1:m<=2?2:m<=5?5:10)*e;
+}
+const tickFmt=n=>n>=1e6?fmt(n/1e6,1)+'M':n>=1e4?fmt(n/1e3,1)+'K':fmt(n,2);
+
+/* График: один ряд, чёрно-белый; столбец ≤24px, скругление 4px сверху, зазор 2px, подсказка по наведению/фокусу */
+function chartHtml(days,vals){
+  const max=Math.max(...vals),top=niceMax(max),cur=t('cur');
+  const cols=days.map((d,i)=>{
+    const v=vals[i],h=top>0?v/top*100:0,txt=`${fmtDay(d)}: ${fmt(v)} ${cur}`;
+    return `<div class="bc" ${v>0?'tabindex="0" ':''}role="img" data-d="${fmtDay(d)}" data-v="${fmt(v)} ${cur}" aria-label="${txt}"><div class="cbar${v>0?'':' z'}" style="height:${h}%"></div></div>`;
+  }).join('');
+  const labels=days.map((d,i)=>`<span>${days.length<=7||i%5===0?d.slice(8):''}</span>`).join('');
+  const pk=vals.indexOf(max);
+  const rows=days.map((d,i)=>`<li><div class="l"><b>${fmtDay(d)}</b></div><div class="r"><b>${fmt(vals[i])} ${cur}</b></div></li>`).join('');
+  return `<div class="chart"><div class="cy"><span>${tickFmt(top)}</span><span>${tickFmt(top/2)}</span><span>0</span></div><div class="cp"><div class="cols">${cols}</div></div></div>
+    <div class="cx">${labels}</div>
+    <p class="sub" style="margin:10px 0 0">${t('peak')}: ${fmtDay(days[pk])} · ${fmt(max)} ${cur}</p>
+    <details class="tbl"><summary>${t('tableView')}</summary><ul class="hist">${rows}</ul></details>`;
+}
+function showTip(c){
+  let el=$('#tip');
+  if(!el){el=document.createElement('div');el.id='tip';el.className='tip';el.appendChild(document.createElement('b'));el.appendChild(document.createElement('small'));document.body.appendChild(el)}
+  el.firstChild.textContent=c.dataset.v;el.lastChild.textContent=c.dataset.d;
+  const r=c.getBoundingClientRect(),bar=c.firstChild.getBoundingClientRect();
+  const w=el.offsetWidth,h=el.offsetHeight,y=bar.height>0?bar.top:r.bottom-4;
+  el.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  el.style.top=Math.max(8,y-h-10)+'px';
+  el.style.opacity=1;
+}
+function hideTip(){const el=$('#tip');if(el)el.style.opacity=0}
+document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.bc');c?showTip(c):hideTip()});
+document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.bc');c?showTip(c):hideTip()});
+document.addEventListener('focusout',hideTip);
+window.addEventListener('scroll',hideTip,true);
+
+function renderReport(){
+  hideTip();
+  const cur=t('cur'),today=todayStr();
+  const {from,to}=periodRange(repPeriod,repDay);
+  // прошлый период сравниваем за столько же дней, сколько уже прошло в текущем
+  const pr=periodRange(repPeriod,shiftAnchor(repPeriod,repDay,-1));
+  const elapsed=dayList(from,to<today?to:today).length,pdays=dayList(pr.from,pr.to);
+  const r=periodStats(from,to),pv=periodStats(pr.from,pdays[Math.min(elapsed,pdays.length)-1]);
+  const pend=db.sales.filter(s=>s.status==='pending').length;
+  const delta=(a,b)=>{
+    if(!(b>0))return `— · ${t('vsPrev')}`;
+    const p=Math.round((a-b)/b*100);
+    return `${p>0?'+':p<0?'−':''}${Math.abs(p)}% · ${t('vsPrev')}`;
+  };
+  const tile=(k,v,c,sub)=>`<div class="stat"><span>${t(k)}</span><b>${v}</b>${c?` <small>${cur}</small>`:''}${sub?`<em class="dl">${sub}</em>`:''}</div>`;
+  const avg=r.count?r2(r.revenue/r.count):0;
+  const prods=Object.values(r.prods).sort((a,b)=>b.sum-a.sum).slice(0,10);
+  const prodRows=prods.map((o,i)=>`<li><div class="l"><b>${i+1}. ${itemName(o)}</b><small>${fmt(o.qty,3)} ${unitL(o.unit)}</small></div><div class="r"><b>${fmt(o.sum)} ${cur}</b><small>${t('profit')}: ${o.known?fmt(o.profit)+' '+cur:'—'}</small></div></li>`).join('');
+  const sellRows=Object.values(r.sellers).sort((a,b)=>b.sum-a.sum).map(o=>`<li><div class="l"><b>${esc(o.by)}</b><small>${o.role==='boss'?t('roleBoss'):t('roleAdmin')} · ${o.n} ${t('pcs')}</small></div><div class="r"><b>${fmt(o.sum)} ${cur}</b><small>${t('profit')}: ${fmt(o.profit)} ${cur}</small></div></li>`).join('');
+  const rank={out:0,low:1,ok:2};
+  const stockRows=db.products.slice().sort((a,b)=>rank[statusOf(a)]-rank[statusOf(b)]||a.name.localeCompare(b.name,loc())).map(p=>{
+    const st=statusOf(p);
+    return `<li><div class="l"><b>${itemName(p)}</b><small>${t('minStock')}: ${fmt(p.min,3)} ${unitL(p.unit)}</small></div><div class="r"><b>${fmt(p.stock,3)} ${unitL(p.unit)}</b>${st==='ok'?'':`<br><span class="badge ${st}">${t('s_'+st)}</span>`}</div></li>`;
+  }).join('');
+  const stockValue=r2(db.products.reduce((a,p)=>a+(p.buy>0?p.stock*p.buy:0),0));
+  const days=dayList(from,to);
+  const sales=r.count?`
+    ${repPeriod==='day'?'':`<div class="panel"><h3>${t('dayChart')}</h3>${chartHtml(days,days.map(d=>r2(r.days[d]||0)))}</div>`}
+    <div class="panel"><h3>${t('topProducts')}</h3><ul class="hist">${prodRows}</ul></div>
+    <div class="panel"><h3>${t('byStaff')}</h3><ul class="hist">${sellRows}</ul></div>`:`<div class="empty">${t('noSalesP')}</div>`;
+  $('#view').innerHTML=`
+    <h1 class="page-title">${t('report')}</h1>
+    <div class="seg full">${['day','week','month'].map(p=>`<button type="button" data-act="rp" data-v="${p}" class="${repPeriod===p?'on':''}">${t(p)}</button>`).join('')}</div>
+    <div class="tools">
+      <button type="button" class="icon" data-act="rshift" data-v="-1" aria-label="${t('prevP')}">‹</button>
+      <label class="search"><input id="repDay" type="date" value="${repDay}" max="${today}" aria-label="${t('day')}"></label>
+      <button type="button" class="icon" data-act="rshift" data-v="1" aria-label="${t('nextP')}"${to>=today?' disabled':''}>›</button>
+    </div>
+    ${repPeriod==='day'?'':`<p class="sub" style="margin:-6px 0 14px">${fmtDay(from)} – ${fmtDay(to)}</p>`}
+    <div class="stats">${tile('revenue',fmt(r.revenue),1,delta(r.revenue,pv.revenue))}${tile('profit',fmt(r.profit),1,delta(r.profit,pv.profit))}${tile('salesCount',r.count,0)}${tile('avgCheck',fmt(avg),1)}${tile('cashSum',fmt(r.cash),1)}${tile('debtSum',fmt(r.debt),1)}</div>
+    ${pend?`<p class="pend-note">${t('waitingN')}: ${pend}</p>`:''}
+    ${r.unknown?`<p class="pend-note">${t('noCost')}: ${r.unknown}</p>`:''}
+    ${sales}
+    <div class="panel"><h3>${t('stockAll')}</h3><p class="sub" style="margin:2px 0 0">${t('stockValue')}: ${fmt(stockValue)} ${cur}</p><ul class="hist">${stockRows}</ul></div>`;
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='repDay'){const v=e.target.value||todayStr();repDay=v>todayStr()?todayStr():v;renderReport();playEnter()}
+  else if(e.target.id==='dh'&&isBoss()){const h=+e.target.value;mut(()=>api('PUT','/settings',{dailyHour:h})).then(ok=>{if(!ok&&db)e.target.value=db.settings.dailyHour})}
+});
+
+/* ───────── Voqealar / События ───────── */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='lang')setLang(b.dataset.v);
+  else if(a==='theme')toggleTheme();
+  else if(a==='logout'){api('POST','/logout').catch(()=>{});stopPoll();me=null;db=null;rev=0;pushOn=false;loginDraft={u:'',err:''};q='';filter='all';view='stock';sfilter='all';dfilter='open';dq='';renderApp()}
+  else if(a==='add')openProductForm();
+  else if(a==='edit')openProductForm(id);
+  else if(a==='in')openReceive(id);
+  else if(a==='out')openWriteoff(id);
+  else if(a==='hist')openHistory(id);
+  else if(a==='filter'){filter=b.dataset.v;renderList()}
+  else if(a==='tab'){view=b.dataset.v;renderApp()}
+  else if(a==='sfilter'){sfilter=b.dataset.v;renderSales()}
+  else if(a==='sale-new')openSaleForm();
+  else if(a==='cart-add')cartAdd();
+  else if(a==='cart-del'){cart.splice(+b.dataset.i,1);renderCart()}
+  else if(a==='pay'){payMode=b.dataset.v;syncPay()}
+  else if(a==='sale-confirm'&&me.role==='admin'){mut(()=>api('POST','/sales/'+id+'/confirm')).then(ok=>{if(ok){renderApp();toast(t('saved'))}})}
+  else if(a==='sale-reject'&&me.role==='admin')openReject(id);
+  else if(a==='reject-ok'&&me.role==='admin'){mut(()=>api('POST','/sales/'+id+'/reject')).then(()=>{closeModal();renderApp()})}
+  else if(a==='dfilter'){dfilter=b.dataset.v;renderDebtList()}
+  else if(a==='repay')openRepay(id);
+  else if(a==='pay-full'){const s=db.sales.find(x=>x.id===id),f=$('#df');if(s&&f)f.amount.value=debtInfo(s).rem}
+  else if(a==='rp'){repPeriod=b.dataset.v;renderReport();playEnter()}
+  else if(a==='rshift'&&!b.disabled){repDay=shiftAnchor(repPeriod,repDay,+b.dataset.v);renderReport();playEnter()}
+  else if(a==='install')doInstall();
+  else if(a==='notes')openNotes();
+  else if(a==='push-on')pushEnable();
+  else if(a==='push-off')pushDisable();
+  else if(a==='pw')openPassword();
+  else if(a==='close')closeModal();
+  else if(a==='del'&&isBoss())openDelete(id);
+  else if(a==='del-ok'&&isBoss()){mut(()=>api('DELETE','/products/'+id)).then(ok=>{closeModal();renderList()})}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;renderList()}
+  else if(e.target.id==='dq'){dq=e.target.value;renderDebtList()}
+  else if(e.target.name==='qty'&&e.target.form&&(e.target.form.id==='rf'||e.target.form.id==='wf'))previewAfter(e.target.form);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+// Формы обрабатываем сами (кнопка и Enter), не полагаясь на отправку формы браузером:
+// в окне предпросмотра с «песочницей» отправка форм заблокирована.
+document.addEventListener('submit',e=>{e.preventDefault();handleForm(e.target)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');
+  if(b&&b.form&&b.type==='submit'){e.preventDefault();handleForm(b.form)}
+},true);
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(e.key!=='Enter'||e.isComposing||el.tagName!=='INPUT'||!el.form||el.type==='button'||el.type==='submit')return;
+  e.preventDefault();
+  if(el.form.id==='sf'&&el.name==='qty')cartAdd();else handleForm(el.form);
+});
+async function handleForm(f){
+  if(f.id==='login'){
+    if(busy)return;busy=true;
+    const u=f.u.value.trim().toLowerCase(),p=f.p.value;
+    try{
+      await api('POST','/login',{username:u,password:p});
+      await refresh(true);
+    }catch(e){
+      busy=false;loginDraft={u:f.u.value,err:''};
+      const el=$('#lerr');if(el)el.textContent=errText(e);
+      f.p.value='';f.p.focus();return;
+    }
+    busy=false;loginDraft={u:'',err:''};
+    startPoll();renderApp();
+    if(isBoss())pushState().then(st=>{pushOn=st==='on';pushSyncLang()});
+  }
+  else if(f.id==='pf')saveProduct(f);
+  else if(f.id==='rf')saveMove(f,'in');
+  else if(f.id==='wf')saveMove(f,'out');
+  else if(f.id==='sf')saveSale(f);
+  else if(f.id==='df')saveRepay(f);
+  else if(f.id==='pwf')savePassword(f);
+  else if(f.id==='apf')saveAdminPassword(f);
+}
+
+/* ───────── PWA: установка как приложение ───────── */
+let installEv=null;
+const isStandalone=()=>(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canInstall=()=>!isStandalone()&&(!!installEv||isIOS());
+const installBtn=()=>canInstall()?`<button type="button" class="btn sm" data-act="install">${t('install')}</button>`:'';
+function refreshInstall(){const s=$('#inst');if(s)s.innerHTML=installBtn()}
+function doInstall(){
+  if(installEv){
+    const ev=installEv;installEv=null;refreshInstall();
+    try{ev.prompt();Promise.resolve(ev.userChoice).catch(()=>{})}catch(e){}
+  }else if(isIOS()){
+    modal(`<h2>${t('install')}</h2><p class="hint">${t('installIos')}</p>
+    <div class="row"><button type="button" class="btn block" data-act="close">${t('closeBtn')}</button></div>`);
+  }
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;refreshInstall()});
+window.addEventListener('appinstalled',()=>{installEv=null;refreshInstall()});
+try{
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    window.addEventListener('load',()=>{try{navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){}});
+  }
+}catch(e){}
+
+/* ───────── Start ───────── */
+(async()=>{
+  applyTheme();
+  try{await refresh(true);startPoll();if(isBoss())pushState().then(st=>{pushOn=st==='on'})}catch(e){me=null;db=null}
+  renderApp();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+})();
+})();
+</script>
+</body>
+</html>
